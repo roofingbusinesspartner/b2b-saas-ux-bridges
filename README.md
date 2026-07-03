@@ -1,6 +1,6 @@
 # B2C UX Psychology → B2B SaaS UX Playbook
 
-Disposable GitHub Pages report generated for Adam Sand.
+Disposable GitHub Pages report generated for Adam Sand. Expanded with a second-pass section on day-to-day B2B SaaS delight after activation, including decision-inbox reward mechanics for human-in-the-loop AI workflows.
 
 Source video: [Top 6 UX/UI Tips That Instantly Improve Any Screen](https://youtu.be/2TlIg3VokY8?si=pcI876Wmie3kd73a)
 
