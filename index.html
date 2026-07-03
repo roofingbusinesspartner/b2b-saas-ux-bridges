@@ -123,11 +123,62 @@
       .source small { color: var(--muted); display: block; margin-top: 6px; }
       .callout { border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(125, 211, 252, 0.08); border-radius: var(--radius); padding: 26px; }
       .danger { border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.08); }
+      .daily-loop {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .phone-card {
+        border: 1px solid rgba(125, 211, 252, 0.24);
+        border-radius: 36px;
+        padding: 18px;
+        background: linear-gradient(180deg, rgba(8, 13, 21, 0.96), rgba(18, 26, 37, 0.92));
+        box-shadow: var(--card-shadow);
+      }
+      .phone-screen {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        min-height: 560px;
+        padding: 18px;
+        background:
+          radial-gradient(circle at top right, rgba(52, 211, 153, 0.15), transparent 18rem),
+          linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+      }
+      .decision-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        margin-top: 12px;
+        background: rgba(255,255,255,0.055);
+      }
+      .decision-card b { display: block; color: var(--ink); margin-bottom: 5px; }
+      .meter { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 12px 0; }
+      .meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-3)); }
+      .lifecycle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .stage {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      }
+      .stage h3 { font-size: 26px; }
+      .reward-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .reward {
+        border: 1px solid rgba(167, 139, 250, 0.34);
+        border-radius: 24px;
+        padding: 24px;
+        background: rgba(167, 139, 250, 0.07);
+      }
+      .reward.green { border-color: rgba(52, 211, 153, 0.36); background: rgba(52, 211, 153, 0.07); }
+      .mechanics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .mechanic { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(255,255,255,0.035); }
+      .mechanic b { color: var(--ink); }
       .footer { padding: 48px 0 70px; color: var(--muted); border-top: 1px solid var(--line); }
       .kbd { font-family: var(--mono); color: #dff6ff; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
 
       @media (max-width: 900px) {
-        .thesis-grid, .principle, .split-2, .pattern-list, .matrix, .scorecard, .sources { grid-template-columns: 1fr; }
+        .thesis-grid, .principle, .split-2, .pattern-list, .matrix, .scorecard, .sources, .daily-loop, .lifecycle, .reward-grid, .mechanics { grid-template-columns: 1fr; }
         .principle:nth-child(even) .shot { order: initial; }
         .section-head { display: block; }
         .stat-row { grid-template-columns: 1fr; }
@@ -164,6 +215,9 @@
         </div>
         <nav class="toc" aria-label="Report sections">
           <a href="#principles">Principles</a>
+          <a href="#day-to-day">Day-to-day delight</a>
+          <a href="#decision-inbox">Decision inbox loop</a>
+          <a href="#rewards">Reward mechanics</a>
           <a href="#b2b-differences">B2B differences</a>
           <a href="#who-to-study">Who to study</a>
           <a href="#rubric">UX evaluation rubric</a>
@@ -469,6 +523,188 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="day-to-day">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Second pass · after activation</span>
+            <h2>The three-day, three-week, and three-month delight path.</h2>
+          </div>
+          <p>
+            The first version of this report leaned too much toward trial conversion. The deeper question is what makes a business user still enjoy the tool after the novelty is gone. The answer is not “make work fun.” It is: make the user feel more competent, more in control, more recognized, and more capable because the software is compounding around them.
+          </p>
+        </div>
+
+        <div class="lifecycle">
+          <div class="stage">
+            <span class="num">Day 3 · trust and momentum</span>
+            <h3>“This thing is already working for me.”</h3>
+            <p>
+              Early delight is relief. The app should show that agents worked while the user was away, decisions unblocked real next steps, and the user is not starting from zero each morning.
+            </p>
+            <ul>
+              <li>Morning recap: “Agents completed 11 follow-ups while you slept.”</li>
+              <li>Decision inbox grouped by business impact, not arrival time.</li>
+              <li>Progress framed as value unblocked: appointments booked, inspections cleared, roof opportunities protected.</li>
+            </ul>
+          </div>
+          <div class="stage">
+            <span class="num">Week 3 · mastery and ownership</span>
+            <h3>“I’m getting faster because the system knows me.”</h3>
+            <p>
+              Mid-run delight is mastery. The product should adapt to the user’s repeated calls, expose shortcuts, suggest defaults from their prior decisions, and turn their habits into saved operating patterns.
+            </p>
+            <ul>
+              <li>“You usually approve this vendor follow-up. Make it an auto-rule?”</li>
+              <li>Personal saved views: hot leads, aging inspections, unsent estimates.</li>
+              <li>Decision streaks tied to business flow, not vanity logins.</li>
+            </ul>
+          </div>
+          <div class="stage">
+            <span class="num">Month 3 · identity and compounding</span>
+            <h3>“The company runs better because I use this well.”</h3>
+            <p>
+              Long-run delight is status plus compounding leverage. The user should see a trail of operational wins that would not have happened without their judgment and the agents that learned from it.
+            </p>
+            <ul>
+              <li>Quarterly impact ledger: revenue protected, cycle time saved, rework avoided.</li>
+              <li>Team recognition for high-quality decisions that created downstream agent work.</li>
+              <li>Agent memory that makes the product feel trained by the user, not merely used by the user.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 20px;">
+          <h3>The B2B delight stack</h3>
+          <p>
+            Consumer delight often feels like surprise, play, or aesthetic polish. B2B delight is more durable when it feels like: <strong>competence</strong> (“I’m good at this”), <strong>relief</strong> (“nothing is slipping”), <strong>control</strong> (“I can see and reverse what happened”), <strong>momentum</strong> (“work keeps moving”), <strong>recognition</strong> (“my judgment matters”), and <strong>compounding</strong> (“the system gets smarter because I use it”).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="decision-inbox">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">FoundationProject-style application</span>
+            <h2>The decision inbox should not be a task list. It should be a leverage console.</h2>
+          </div>
+          <p>
+            In a human-in-the-loop AI app, the user is not doing all the work. They are supplying scarce judgment so agents can keep moving. The reward loop should make that leverage visible every time they clear a decision.
+          </p>
+        </div>
+
+        <div class="daily-loop">
+          <div class="phone-card">
+            <div class="phone-screen">
+              <span class="eyebrow">Decision Inbox</span>
+              <h3 style="margin-top: 14px;">7 decisions can unblock $48,200 in roof pipeline</h3>
+              <p style="margin-top: 8px;">Clear the top three and agents can run the next 19 actions.</p>
+              <div class="meter"><span style="width: 68%;"></span></div>
+              <p><strong style="color: var(--ink);">68%</strong> of today’s high-value blockers cleared · +140 agent credits pending</p>
+              <div class="decision-card">
+                <b>Approve follow-up angle for the Miller estimate?</b>
+                <p>Agent recommendation: price-protection message. If approved, agent drafts SMS, email, and call note.</p>
+              </div>
+              <div class="decision-card">
+                <b>Escalate the Oak Street inspection?</b>
+                <p>Delay risk: appointment may slip past storm window. Decision unlocks crew scheduling.</p>
+              </div>
+              <div class="decision-card">
+                <b>Use financing-first pitch on Rodriguez?</b>
+                <p>Pattern match: similar jobs converted 22% higher with payment framing.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Translate the video’s psychology into daily use.</h3>
+            <div class="mechanics" style="margin-top: 18px;">
+              <div class="mechanic"><b>Smart defaults</b><p>Each decision card opens with the agent’s recommended option, confidence, evidence, and reversible fallback. The user edits judgment, not raw workflow.</p></div>
+              <div class="mechanic"><b>Goal gradient</b><p>The inbox progress bar should not count tasks completed. It should count business value unblocked, agent actions released, or risk removed.</p></div>
+              <div class="mechanic"><b>Reciprocity</b><p>Before asking for another decision, show what the last decision caused: “Your approval triggered 6 follow-ups and booked 2 calls.”</p></div>
+              <div class="mechanic"><b>Endowment</b><p>Let users create and name rules from repeated decisions: “Team supplement follow-up rule.” That makes the operating system feel theirs.</p></div>
+              <div class="mechanic"><b>Loss aversion</b><p>Show the cost of waiting truthfully: “If no answer today, this estimate enters stale-risk.” Avoid fake urgency.</p></div>
+              <div class="mechanic"><b>Contrast effect</b><p>Anchor agent credit cost beside value: “12 credits to run follow-up sequence against $18,400 estimate.”</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rewards">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Reward design</span>
+            <h2>Reward throughput, but only when it aligns with the business goal.</h2>
+          </div>
+          <p>
+            Your token/prize instinct is right, but the unit matters. Do not reward raw app usage, taps, or token burn. Reward high-quality decisions that release agent work and move the company toward appointments booked, roofs sold, inspections completed, jobs closed, and exceptions resolved.
+          </p>
+        </div>
+
+        <div class="reward-grid">
+          <div class="reward green">
+            <span class="num">Mechanism 1 · agent credit rebate</span>
+            <h3>Power users earn more agent work by clearing valuable blockers.</h3>
+            <p>
+              Give users short “decision sprints” where clearing qualified blockers unlocks free agent credits for the company account. The user feels rewarded, the employer’s bill is suppressed, and the product still drives more consumption because the unlocked credits create more downstream agent work.
+            </p>
+            <ul>
+              <li><strong>Trigger:</strong> clear a batch of high-impact human decisions within a focused window.</li>
+              <li><strong>Reward:</strong> agent credits, priority agent runs, or “free next sequence” credits.</li>
+              <li><strong>Guardrail:</strong> credits are earned by accepted decisions and downstream action quality, not by clicks or token volume.</li>
+              <li><strong>UI line:</strong> “Clear 3 decision blockers before 4pm to unlock 120 agent credits for tomorrow’s follow-ups.”</li>
+            </ul>
+          </div>
+          <div class="reward">
+            <span class="num">Mechanism 2 · goal pool / prize pool</span>
+            <h3>Make the gradient point at the business outcome, not the app.</h3>
+            <p>
+              A prize pool can work if it is not random, not gimmicky, and not detached from the job. Treat it as an employer-sponsored performance pool or team bounty tied to measurable outcomes the business already wants.
+            </p>
+            <ul>
+              <li><strong>Goal examples:</strong> booked inspections, signed roof contracts, stale estimates revived, overdue tasks cleared, jobs moved to production.</li>
+              <li><strong>Reward:</strong> team pool, individual recognition, account credits, gift cards, or approved cash bonuses.</li>
+              <li><strong>Guardrail:</strong> avoid lottery mechanics; use transparent achievement rules and audit trails.</li>
+              <li><strong>UI line:</strong> “Team is 74% to this week’s booked-inspection pool. Your cleared decisions contributed 18% of progress.”</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="matrix" style="margin-top: 20px;">
+          <div class="matrix-item">
+            <span class="why">Bad reward</span>
+            <h3>“Use more AI tokens to earn more tokens.”</h3>
+            <p>This teaches consumption for its own sake, invites gaming, and can make the product feel like a casino stapled to work software.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Good reward</span>
+            <h3>“Unblock verified agent work that advances a roof sale or job completion.”</h3>
+            <p>This aligns user dopamine, employer economics, and product consumption. The user wants to clear decisions because the next agent action is visibly valuable.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Bad gradient</span>
+            <h3>Inbox zero as the goal.</h3>
+            <p>Inbox zero rewards shallow clearing. Users may rush or dismiss decisions just to empty the list.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Good gradient</span>
+            <h3>Blocked value released.</h3>
+            <p>Progress is based on what the decisions unlock: agent actions, appointments, revenue at risk, inspections scheduled, or cycle time saved.</p>
+          </div>
+        </div>
+
+        <div class="callout danger" style="margin-top: 20px;">
+          <h3>Design principle for incentives</h3>
+          <p>
+            The reward should make the user feel like a high-leverage operator, not a hamster. Tokens are best as a rebate on valuable agent work. Prize pools are best as transparent business-goal bounties. Both should be capped, auditable, and tied to outcomes the company already wants.
+          </p>
         </div>
       </div>
     </section>
