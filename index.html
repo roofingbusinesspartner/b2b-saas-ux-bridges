@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B2C UX Psychology → B2B SaaS UX Playbook</title>
+    <meta
+      name="description"
+      content="Transcript-backed report translating B2C UX psychology principles from UX Peak's video into B2B SaaS onboarding, retention, activation, and workflow design patterns."
+    />
+    <style>
+      :root {
+        --bg: #0d1117;
+        --panel: #121a25;
+        --panel-2: #172131;
+        --ink: #f7fbff;
+        --muted: #9fb0c4;
+        --line: rgba(255, 255, 255, 0.12);
+        --accent: #7dd3fc;
+        --accent-2: #a78bfa;
+        --accent-3: #34d399;
+        --warning: #fbbf24;
+        --danger: #fb7185;
+        --card-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+        --radius: 28px;
+        --radius-sm: 16px;
+        --max: 1180px;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(125, 211, 252, 0.16), transparent 32rem),
+          radial-gradient(circle at 75% 10%, rgba(167, 139, 250, 0.18), transparent 28rem),
+          linear-gradient(180deg, #090d13 0%, var(--bg) 36%, #0a0f16 100%);
+        line-height: 1.55;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+      .hero { padding: 72px 0 42px; position: relative; overflow: hidden; }
+      .eyebrow {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--accent);
+        background: rgba(125, 211, 252, 0.08);
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3 { line-height: 1.05; margin: 0; letter-spacing: -0.035em; }
+      h1 { max-width: 980px; margin-top: 22px; font-size: clamp(44px, 7vw, 92px); }
+      h2 { font-size: clamp(32px, 4vw, 54px); margin-bottom: 18px; }
+      h3 { font-size: clamp(22px, 2vw, 30px); margin-bottom: 10px; }
+      p { margin: 0; color: var(--muted); }
+      .lead { max-width: 880px; margin-top: 22px; font-size: clamp(18px, 2vw, 24px); color: #dce8f6; }
+      .thesis-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; margin-top: 34px; }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+        box-shadow: var(--card-shadow);
+        padding: 26px;
+      }
+      .card.soft { background: rgba(255, 255, 255, 0.04); box-shadow: none; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+      .stat { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(255,255,255,0.035); }
+      .stat b { display: block; font-size: 28px; color: var(--ink); letter-spacing: -0.04em; }
+      .stat span { color: var(--muted); font-size: 13px; }
+      .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .toc a { padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: #d9e7f5; background: rgba(255,255,255,0.04); font-size: 14px; }
+      section { padding: 54px 0; }
+      .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+      .section-head p { max-width: 670px; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; color: #c8d8ec; font-size: 13px; background: rgba(255,255,255,0.04); }
+      .principle-grid { display: grid; gap: 22px; }
+      .principle {
+        display: grid;
+        grid-template-columns: 0.98fr 1.02fr;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        box-shadow: var(--card-shadow);
+      }
+      .principle:nth-child(even) .shot { order: 2; }
+      .shot { min-height: 100%; background: #0c1018; }
+      .shot img { width: 100%; height: 100%; object-fit: cover; }
+      .shot-caption { padding: 12px 16px; color: #b7c7da; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,0.2); }
+      .principle-body { padding: 28px; display: grid; gap: 18px; }
+      .num { font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .quote { border-left: 3px solid var(--accent-2); padding-left: 15px; color: #eaf2fb; font-family: var(--serif); font-size: 18px; }
+      .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .mini { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; background: rgba(255,255,255,0.035); }
+      .mini strong { color: var(--ink); display: block; margin-bottom: 6px; }
+      ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+      li + li { margin-top: 7px; }
+      .pattern-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .pattern { border: 1px solid var(--line); border-radius: 22px; padding: 20px; background: rgba(255,255,255,0.035); }
+      .pattern .tag { font-family: var(--mono); color: var(--accent-3); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+      .matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .matrix-item { border: 1px solid var(--line); border-radius: 22px; padding: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025)); }
+      .matrix-item h3 { font-size: 24px; }
+      .matrix-item .why { color: var(--warning); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+      .scorecard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .score { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(255,255,255,0.035); }
+      .score b { color: var(--ink); }
+      .sources { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .source { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: rgba(255,255,255,0.035); }
+      .source small { color: var(--muted); display: block; margin-top: 6px; }
+      .callout { border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(125, 211, 252, 0.08); border-radius: var(--radius); padding: 26px; }
+      .danger { border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.08); }
+      .footer { padding: 48px 0 70px; color: var(--muted); border-top: 1px solid var(--line); }
+      .kbd { font-family: var(--mono); color: #dff6ff; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
+
+      @media (max-width: 900px) {
+        .thesis-grid, .principle, .split-2, .pattern-list, .matrix, .scorecard, .sources { grid-template-columns: 1fr; }
+        .principle:nth-child(even) .shot { order: initial; }
+        .section-head { display: block; }
+        .stat-row { grid-template-columns: 1fr; }
+        section { padding: 42px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Transcript-backed UX teardown · YouTube 2TlIg3VokY8</span>
+        <h1>B2C UX psychology, translated into B2B SaaS that people actually adopt.</h1>
+        <p class="lead">
+          The video is consumer-app flavored, but the psychology is not consumer-only. The B2B translation is: reduce setup ambiguity, create account-level momentum, prove value before asking for commitment, let users own the workflow, show the cost of inaction, and price upgrades against the business value already on screen.
+        </p>
+        <div class="thesis-grid">
+          <div class="card">
+            <h3>Executive read</h3>
+            <p>
+              B2B UX is harder because the product has to satisfy buyers, admins, operators, managers, integrations, security, and renewal economics at the same time. That does not make UX less emotional. It changes the emotion from “this is fun” to “this makes me competent, safe, fast, and in control.”
+            </p>
+            <div class="stat-row">
+              <div class="stat"><b>6</b><span>video principles mapped</span></div>
+              <div class="stat"><b>12</b><span>timestamped screenshots captured</span></div>
+              <div class="stat"><b>1</b><span>B2B account-level UX rubric</span></div>
+            </div>
+          </div>
+          <div class="card soft">
+            <h3>Working definition</h3>
+            <p>
+              Great B2B SaaS UX is not “enterprise software made pretty.” It is the shortest trustworthy path from a team’s messy current workflow to a repeated business outcome.
+            </p>
+          </div>
+        </div>
+        <nav class="toc" aria-label="Report sections">
+          <a href="#principles">Principles</a>
+          <a href="#b2b-differences">B2B differences</a>
+          <a href="#who-to-study">Who to study</a>
+          <a href="#rubric">UX evaluation rubric</a>
+          <a href="#sources">Sources</a>
+          <a href="transcript-notes.md">Transcript notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="method">
+      <div class="wrap">
+        <div class="callout">
+          <h2>Method</h2>
+          <p>
+            I extracted the English auto-caption transcript, grouped it by the video’s principle boundaries, then captured screenshots at the moments where the UI example makes the psychological point. The report below keeps the consumer examples visible, then converts each into a concrete B2B SaaS design move and a metric to watch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">The six transcript-backed principles</span>
+            <h2>What the video teaches, and what B2B should steal.</h2>
+          </div>
+          <p>
+            The unit of design changes from “one consumer completes one screen” to “one account reaches a durable activation event across roles.” Same psychology. Different battlefield.
+          </p>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/01_blank_form_decision_fatigue.jpg" alt="Booking form with empty fields causing decision fatigue" />
+              <div class="shot-caption">00:35 · Blank form = decision fatigue</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">01 · Smart defaults</div>
+              <h3>Do not ask users to design the workflow before they have value.</h3>
+              <p class="quote">“Pre-select the most common choice for every field. Don’t make users think when you already know the answer.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>Empty forms turn every field into a decision. Defaults feel like recommendations.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Ship opinionated starter states: role-based defaults, sample workspaces, imported templates, default permissions, default dashboards, saved views, and pre-mapped fields.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> A sales/ops platform should not open on a blank CRM. It should create pipeline stages, SLA rules, default dashboards, and a sample account that models “good.”</li>
+                <li><strong>Measure:</strong> % of accounts reaching the first real workflow without changing defaults; setup abandonment by field; support tickets about configuration.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/02_smart_defaults_prefill.jpg" alt="Prefilled booking form showing smart defaults" />
+              <div class="shot-caption">01:05 · Prefilled choices shift the job from create to adjust</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">01b · B2B pattern</div>
+              <h3>Make setup feel like review, not construction.</h3>
+              <p>
+                In business software, the blank-state penalty is worse because the user is often configuring a company workflow they do not fully own. Give them a recommended operating model, then let them edit exceptions.
+              </p>
+              <div class="mini">
+                <strong>High-leverage B2B defaults</strong>
+                <ul>
+                  <li>Workspace seeded with realistic records and next actions.</li>
+                  <li>Industry templates selected from signup context.</li>
+                  <li>Permission presets: Admin, Manager, Operator, Viewer.</li>
+                  <li>Integration mapping suggestions from imported CSV/API fields.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/03_zero_progress_onboarding.jpg" alt="Onboarding screen showing zero percent progress" />
+              <div class="shot-caption">02:45 · 0% complete feels like standing still</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">02 · Goal gradient</div>
+              <h3>Never start an account at zero if anything meaningful already happened.</h3>
+              <p class="quote">“You can choose where the starting line is.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>A progress bar with a head start creates motivation to finish.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Count contract signed, domain verified, data imported, first teammate invited, and implementation call completed as progress toward account activation.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> “Your account is 28% live: contract signed, workspace created, 12 jobs imported. Next: invite foreman.”</li>
+                <li><strong>Measure:</strong> setup milestone completion, invite completion, time from signed deal to first operational workflow.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/04_artificial_head_start.jpg" alt="Onboarding screen showing 20 percent progress" />
+              <div class="shot-caption">02:35 · 20% complete creates momentum</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">02b · B2B pattern</div>
+              <h3>Use progress to coordinate people, not just motivate one user.</h3>
+              <p>
+                In B2B, progress indicators are not decorative. They are coordination tools across admin, champion, manager, and daily users. Show the whole account what is done, what is blocked, who owns it, and what business outcome the milestone unlocks.
+              </p>
+              <div class="mini">
+                <strong>Better than a setup checklist</strong>
+                <p>Turn checklist items into value milestones: “First estimate sent,” “First customer signed,” “First crew assigned,” “First invoice reconciled.”</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/05_account_wall_hostage_report.jpg" alt="Website analyzer showing locked report behind account creation" />
+              <div class="shot-caption">04:20 · Holding value hostage destroys trust</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">03 · Reciprocity</div>
+              <h3>Give a real win before asking for an account, demo, or procurement step.</h3>
+              <p class="quote">“The user hasn’t received a single thing of value and already the app wants something from them.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>A sample, preview, report, or partial result creates trust and a pull to continue.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Offer a useful diagnostic, ROI snapshot, sandbox, template, imported-data preview, or workflow simulation before gating the full implementation.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> Let a roofing operator upload a PDF estimate and receive a visible extraction/QA preview before asking them to create an account.</li>
+                <li><strong>Measure:</strong> diagnostic-to-signup conversion, report-save conversion, demo booking after value preview.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/06_value_first_report.jpg" alt="SEO report showing warnings and passed checks before save prompt" />
+              <div class="shot-caption">04:50 · Useful preview before signup</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">03b · B2B pattern</div>
+              <h3>The best B2B lead magnet is a partially working product.</h3>
+              <p>
+                Whitepapers tell. Product previews prove. If you can show the buyer or champion a concrete operational gap before the sales call, your “signup” becomes preservation of value, not an arbitrary toll booth.
+              </p>
+              <div class="mini">
+                <strong>Good gates</strong>
+                <p>Gate saving, exporting, sharing, assigning, automating, and inviting. Do not gate the first proof that the product understands their problem.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/07_empty_signup_no_ownership.jpg" alt="Empty workspace signup form with no created asset" />
+              <div class="shot-caption">06:15 · Signup without ownership is easy to abandon</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">04 · Endowment / IKEA effect</div>
+              <h3>Let users build something before you ask them to commit.</h3>
+              <p class="quote">“Leaving doesn’t feel like skipping a form. It feels like abandoning something they made.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>People value what they customize, choose, assemble, or feel ownership over.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Let the champion create a workflow, dashboard, import map, playbook, job template, saved view, or automation before the full account wall.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> “Design your first job packet” or “build your first inspection workflow,” then ask them to save/share it with the team.</li>
+                <li><strong>Measure:</strong> created assets before signup, save/share rate, teammate invite rate, trial-to-paid conversion after asset creation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/08_build_before_signup_ownership.jpg" alt="Profile design screen where user chooses color and card style before signup" />
+              <div class="shot-caption">06:35 · Building creates ownership</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">04b · B2B pattern</div>
+              <h3>Make “continue” the honest CTA after they have invested effort.</h3>
+              <p>
+                The video points out that the button changes from “sign up” to “continue.” That language matters. In B2B, “continue implementation,” “save this workflow,” or “invite your team to this view” respects the work already done.
+              </p>
+              <div class="mini">
+                <strong>Do not abuse it</strong>
+                <p>Ownership works when the artifact is real. Fake personalization without operational value becomes dark-pattern theatre.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/09_gain_framed_upgrade.jpg" alt="Upgrade prompt framed around benefits gained" />
+              <div class="shot-caption">08:55 · Generic upgrade = weaker motivator</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">05 · Loss aversion / status quo bias</div>
+              <h3>Show the cost of inaction in the user’s current business state.</h3>
+              <p class="quote">“Don’t sell what they’ll gain. Show what they’ll lose if they don’t.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>People protect what they already have more intensely than they pursue equivalent gains.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Frame risk in live work objects: aging leads, missed SLAs, unsigned quotes, unassigned tasks, compliance gaps, expiring financing, and unreconciled invoices.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> “14 signed estimates have no follow-up task. Average stale estimate value: $8,400.”</li>
+                <li><strong>Measure:</strong> risk prompt action rate, stale-object recovery, revenue saved, SLA breach reduction.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/10_loss_framed_upgrade.jpg" alt="Upgrade prompt warning that files will be deleted" />
+              <div class="shot-caption">09:05 · Loss frame creates urgency</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">05b · B2B pattern</div>
+              <h3>Use loss framing for truth, not fake urgency.</h3>
+              <p>
+                In B2B, manipulative threat copy can destroy trust fast. The credible version uses real operational risk already present in the account, with enough detail for the user to verify it.
+              </p>
+              <div class="mini">
+                <strong>Good loss frames</strong>
+                <ul>
+                  <li>“These 6 warranty claims are missing photo evidence.”</li>
+                  <li>“This change will affect 22 users in the Production workspace.”</li>
+                  <li>“3 open jobs are blocked because supplier pricing expired.”</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/11_isolated_cost.jpg" alt="Protection plan shown alone at $49.99 per month" />
+              <div class="shot-caption">09:50 · Cost shown in isolation feels expensive</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">06 · Contrast effect</div>
+              <h3>Never price a B2B upgrade away from the value it protects.</h3>
+              <p class="quote">“Your brain evaluates every piece of information relative to the thing it saw immediately before.”</p>
+              <div class="split-2">
+                <div class="mini">
+                  <strong>B2C principle</strong>
+                  <p>$50 alone feels like $600/year. $50 next to a $1,900 laptop feels small.</p>
+                </div>
+                <div class="mini">
+                  <strong>B2B translation</strong>
+                  <p>Anchor add-ons beside pipeline value, payroll saved, invoice volume, warranty exposure, crew utilization, or the quote/job value already on screen.</p>
+                </div>
+              </div>
+              <ul>
+                <li><strong>Example:</strong> “Automated follow-up: $49/mo. Current open-estimate value: $184,000. Break-even: one recovered micro-job per year.”</li>
+                <li><strong>Measure:</strong> attach rate when upgrade appears next to value event vs pricing page alone.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="shot">
+              <img src="assets/screenshots/12_anchored_cost_context.jpg" alt="Protection plan displayed next to expensive laptop order review" />
+              <div class="shot-caption">10:10 · Same cost anchored to larger value</div>
+            </div>
+            <div class="principle-body">
+              <div class="num">06b · B2B pattern</div>
+              <h3>Place monetization at the moment of perceived value.</h3>
+              <p>
+                Pricing pages are necessary. But expansion UX should appear where the user already understands the value. If the feature protects a workflow, show it inside the workflow. If it saves labor, show it beside the task count. If it reduces risk, show it beside the risk object.
+              </p>
+              <div class="mini">
+                <strong>Rule</strong>
+                <p>Do not ask “Would you pay $X?” Ask “Would you pay $X to protect or improve this $Y outcome already in front of you?”</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="b2b-differences">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Why B2B is harder</span>
+            <h2>The consumer-app teardown misses these constraints.</h2>
+          </div>
+          <p>
+            B2B UX can borrow consumer psychology, but it cannot copy consumer mechanics blindly. The user is not just “a person with a phone.” The user is embedded in a company system.
+          </p>
+        </div>
+        <div class="pattern-list">
+          <div class="pattern"><span class="tag">01</span><h3>Buyer ≠ user</h3><p>Procurement may choose; admins configure; operators live in the tool. UX must help each role trust the same product for different reasons.</p></div>
+          <div class="pattern"><span class="tag">02</span><h3>Account activation</h3><p>One user logging in is not enough. B2B activation is often team-level: data imported, teammate invited, first real workflow completed.</p></div>
+          <div class="pattern"><span class="tag">03</span><h3>Mandatory use still churns</h3><p>Employees “have to use it,” but they can quietly resist, work around it, enter bad data, or make renewal look weak.</p></div>
+          <div class="pattern"><span class="tag">04</span><h3>Trust is UX</h3><p>Permissions, SSO, audit logs, undo, state visibility, and error recovery are not back-office details. They are the emotional safety layer.</p></div>
+          <div class="pattern"><span class="tag">05</span><h3>Density is unavoidable</h3><p>Dashboards, tables, statuses, filters, and bulk actions are where work happens. The goal is not minimalism; it is navigable complexity.</p></div>
+          <div class="pattern"><span class="tag">06</span><h3>Switching cost cuts both ways</h3><p>It helps retention once embedded, but it makes adoption scarier. Your onboarding must lower migration pain while increasing ownership.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-to-study">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Finding the best B2B UX</span>
+            <h2>Study products and flows more than influencers.</h2>
+          </div>
+          <p>
+            There are fewer great B2B SaaS YouTubers because the strongest examples are often hidden behind signup, admin setup, integrations, and multi-user workflows. The answer is to build a teardown habit.
+          </p>
+        </div>
+        <div class="matrix">
+          <div class="matrix-item">
+            <span class="why">Products to tear down</span>
+            <h3>Linear, Stripe, Vercel, Slack, Notion, Figma, Ramp, Retool, PostHog, Intercom.</h3>
+            <p>Look for first-session value, sample data, templates, command palettes, collaboration prompts, docs-as-onboarding, upgrade timing, and how they handle empty states.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Channels / libraries</span>
+            <h3>Mobbin, UX Peak, UserActive, Growth.Design, Candu teardowns, SaaSUI.Design, Appcues/Userpilot blogs.</h3>
+            <p>Use YouTube for patterns, but use live product trials and flow libraries for actual B2B proof.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Search queries that work</span>
+            <h3>“SaaS onboarding teardown”, “B2B SaaS activation event”, “Linear onboarding teardown”, “Stripe developer onboarding”, “enterprise UX permissions audit logs”.</h3>
+            <p>Consumer searches return pretty screens. B2B searches need terms like activation, implementation, admin, invite, integration, sandbox, data import, and permissions.</p>
+          </div>
+          <div class="matrix-item">
+            <span class="why">Teardown method</span>
+            <h3>Record the first 15 minutes, then grade the account journey.</h3>
+            <p>Sign up, take screenshots, note every blank state, count decisions, identify the activation event, test invite/integration flows, and inspect admin trust surfaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubric">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Practical scorecard</span>
+            <h2>A rubric for judging B2B SaaS UX quality.</h2>
+          </div>
+          <p>
+            If you want to know who is doing it best, score the product by outcomes. Pretty onboarding does not matter if the account never reaches value.
+          </p>
+        </div>
+        <div class="scorecard">
+          <div class="score"><b>Activation event clarity</b><p>Can the team name the one account-level action that predicts retention?</p></div>
+          <div class="score"><b>Time to first value</b><p>How long from signup/login to a useful business outcome?</p></div>
+          <div class="score"><b>Blank-state handling</b><p>Does the product seed sample data, templates, imports, or suggested next actions?</p></div>
+          <div class="score"><b>Role fit</b><p>Do buyer, admin, manager, and operator each see the right controls and proof?</p></div>
+          <div class="score"><b>Work speed</b><p>Can experts move faster via keyboard, bulk actions, saved filters, and command palettes?</p></div>
+          <div class="score"><b>Trust / recovery</b><p>Are permissions, audit logs, saved states, undo, and error consequences obvious?</p></div>
+          <div class="score"><b>Collaboration</b><p>Does the product make inviting, assigning, reviewing, and handing off work natural?</p></div>
+          <div class="score"><b>Expansion UX</b><p>Are upgrades shown beside live value/risk rather than isolated pricing abstractions?</p></div>
+        </div>
+        <div class="callout danger" style="margin-top: 20px;">
+          <h3>Rule of thumb</h3>
+          <p>
+            Consumer UX asks: “How do I get one person to take the next action?” B2B SaaS UX asks: “How do I get an organization to trust this workflow enough to repeat it?”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="application">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Applied pattern library</span>
+            <h2>Direct B2C → B2B rewrites.</h2>
+          </div>
+        </div>
+        <div class="pattern-list">
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Complete your profile”</h3><p>Use: “Your account is 28% live. Invite one teammate to unlock the first shared workflow.”</p></div>
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Create an account to view your report”</h3><p>Use: “Here are your top 3 issues. Save the full action plan and assign owners.”</p></div>
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Upgrade for automation”</h3><p>Use: “12 estimates worth $84k have no follow-up. Automate reminders for $49/mo.”</p></div>
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Blank dashboard”</h3><p>Use: “Sample workspace loaded. Replace sample jobs with your import when ready.”</p></div>
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Take a product tour”</h3><p>Use: “Create your first live record. Guidance appears at the decision point.”</p></div>
+          <div class="pattern"><span class="tag">Instead of</span><h3>“Maybe later”</h3><p>Use: a truthful consequence: “Skip for now. Your imported records will remain unassigned.”</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="pill">Sources inspected</span>
+            <h2>Evidence base.</h2>
+          </div>
+        </div>
+        <div class="sources">
+          <div class="source">
+            <strong>UX Peak / YouTube</strong>
+            <a href="https://youtu.be/2TlIg3VokY8?si=pcI876Wmie3kd73a">Top 6 UX/UI Tips That Instantly Improve Any Screen</a>
+            <small>Transcript extracted with yt-dlp; screenshots captured locally from the video.</small>
+          </div>
+          <div class="source">
+            <strong>SaaSUI.Design</strong>
+            <a href="https://www.saasui.design/blog/b2b-saas-design">B2B SaaS Design: Principles, Patterns & Real Examples</a>
+            <small>Used for B2B-specific framing: buyer/user split, trust, roles, density, repeated outcomes.</small>
+          </div>
+          <div class="source">
+            <strong>Candu</strong>
+            <a href="https://www.candu.ai/blog/linear-onboarding-teardown">Linear Onboarding Teardown</a>
+            <small>Used for B2B reference pattern: opinionated defaults, minimal setup, sample workspace as behavioral training.</small>
+          </div>
+          <div class="source">
+            <strong>Orbix Studio</strong>
+            <a href="https://www.orbix.studio/blogs/saas-customer-onboarding">SaaS Customer Onboarding Guide</a>
+            <small>Used for activation framing: first meaningful outcome, progressive disclosure, empty-state design.</small>
+          </div>
+          <div class="source">
+            <strong>UserActive</strong>
+            <a href="https://www.youtube.com/watch?v=4eg14f-5Q8g">5 Best Practices For User Onboarding</a>
+            <small>Used as an example SaaS/onboarding-focused YouTube source.</small>
+          </div>
+          <div class="source">
+            <strong>Local artifacts</strong>
+            <a href="transcript-notes.md">Cleaned transcript notes</a> · <a href="assets/data/transcript_segments.json">Transcript JSON</a>
+            <small>Included so this report can be audited or deleted as a self-contained GitHub Pages repo.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>
+          Built as a disposable GitHub Pages report. To remove it, delete the repo or disable Pages. All report assets live under the repository root, with screenshots in <span class="kbd">assets/screenshots/</span>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
